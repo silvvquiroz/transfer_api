@@ -4,6 +4,7 @@ const app = express();
 app.use(express.json());
 
 app.post('/transfer', (req, res) => {
+    console.log("Probando API");
     const { userAuthenticated, token, accountFrom, accountTo, funds, amount, currency, time } = req.body;
 
     // Simular validaciones
@@ -11,6 +12,8 @@ app.post('/transfer', (req, res) => {
     const validTime = time >= 9 && time <= 17; // Horario de operación de 9 a 17
     const validCurrency = ['PEN', 'USD'];
     const validToken = ['123456', '654321'];
+    const usermaxAmountLimit = 5000;
+    const transfLimit = 10000;
 
     if (!userAuthenticated) {
         return res.status(401).json({ error: 'Error de autenticación' });
